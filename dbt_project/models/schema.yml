@@ -1,0 +1,75 @@
+version: 2
+
+sources:
+  - name: firmable
+    description: "Firmable data pipeline raw tables"
+    tables:
+      - name: raw_abr
+        description: "Raw Australian Business Register data"
+        columns:
+          - name: id
+            tests:
+              - unique
+              - not_null
+          - name: abn
+            tests:
+              - not_null
+              
+      - name: raw_common_crawl
+        description: "Raw Common Crawl website data"
+        columns:
+          - name: id
+            tests:
+              - unique
+              - not_null
+              
+      - name: entity_matches_pandas
+        description: "Entity matching results"
+        columns:
+          - name: cc_id
+            tests:
+              - not_null
+          - name: abr_id
+            tests:
+              - not_null
+          - name: match_confidence
+            tests:
+              - not_null
+          - name: llm_response
+            description: "Optional JSONB column for LLM responses"
+
+models:
+  - name: stg_abr
+    description: "Staged ABR data with quality flags"
+    columns:
+      - name: abr_id
+        tests:
+          - unique
+          - not_null
+      - name: abn
+        tests:
+          - not_null
+
+  - name: stg_common_crawl
+    description: "Staged Common Crawl data with quality flags"
+    columns:
+      - name: cc_id
+        tests:
+          - unique
+          - not_null
+
+  - name: mart_companies
+    description: "Final unified companies table"
+    columns:
+      - name: abn
+        description: "Australian Business Number"
+        tests:
+          - unique
+          - not_null
+      - name: company_name
+        tests:
+          - not_null
+      - name: data_completeness_score
+        tests:
+          - accepted_values:
+              values: [20, 40, 60, 80, 100]

@@ -1,0 +1,45 @@
+# Core Python dependencies
+python-dotenv==1.0.0
+psycopg2-binary==2.9.9
+
+# Web scraping and data extraction  
+aiohttp==3.9.1
+beautifulsoup4==4.12.2
+lxml==4.9.3
+requests==2.31.0
+
+# Data processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Entity matching (fuzzy string matching)
+rapidfuzz==3.13.0
+python-Levenshtein==0.27.1
+Levenshtein==0.27.1
+
+# Database and ETL
+dbt-core==1.7.4
+dbt-postgres==1.7.4
+sqlalchemy==2.0.23
+
+# LLM integration (fixed version for Python 3.12 compatibility)
+openai==0.28.1
+
+# XML processing for ABR data
+xml.etree.ElementTree  # Built-in, no install needed
+xmltodict==0.13.0
+
+# Utilities
+click==8.1.7
+tqdm==4.66.1
+pyyaml==6.0.1
+setuptools>=65.0.0  # Required for dbt with Python 3.12
+
+# Development and debugging
+ipython==8.18.1
+
+# Removed unused dependencies:
+# - pyspark (not used in final implementation) 
+# - redis (not implemented)
+# - fastapi/uvicorn (not implemented, justified in README)
+# - pytest (can be added back for testing)
